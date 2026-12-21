@@ -1,0 +1,24 @@
+{# Wiederverwendbare Bausteine, gesteuert über die Angaben im Kopf einer Seite. #}
+
+{% if galerie %}
+<section class="galerie" aria-label="Bilder">
+  {% for g in galerie %}
+  <img src="/bilder/{{ g.bild }}" alt="{{ g.alt }}" sizes="(min-width: 70rem) 23rem, (min-width: 40rem) 50vw, 100vw">
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if knopf %}
+<p class="mitte"><a class="knopf" href="{{ knopf.link }}">{{ knopf.text }}</a></p>
+{% endif %}
+
+{% for b in banner %}
+<section class="banner">
+  <img class="banner__bild" src="/bilder/{{ b.bild }}" alt="{{ b.alt }}" sizes="100vw">
+  <div class="banner__text">
+    <h2>{{ b.titel }}</h2>
+    {% if b.text %}<p>{{ b.text }}</p>{% endif %}
+    {% if b.knopf_text %}<a class="knopf knopf--hell" href="{{ b.knopf_link }}">{{ b.knopf_text }}</a>{% endif %}
+  </div>
+</section>
+{% endfor %}

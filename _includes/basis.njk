@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == "/" %}{{ salon.name }} {{ salon.zusatz }} | Coiffeur in Wangen bei Dübendorf{% else %}{{ title }} | {{ salon.name }} {{ salon.zusatz }}, Wangen{% endif %}</title>
+  {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  {% if einstellungen.noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="canonical" href="{{ einstellungen.siteUrl }}{{ page.url | htmlBaseUrl }}">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/css/stil.css">
+</head>
+<body>
+  <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="kopf__innen">
+      <a class="kopf__logo" href="/" aria-label="{{ salon.name }}, zur Startseite">
+        <img src="/bilder/logo.png" alt="{{ salon.name }}" loading="eager" sizes="12rem" eleventy:widths="240,480">
+      </a>
+
+      <nav class="menu-gross" aria-label="Hauptmenü">
+        <ul>
+          {% for punkt in navigation %}
+          <li><a href="{{ punkt.url }}"{% if punkt.url == page.url %} aria-current="page"{% endif %}>{{ punkt.titel }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <a class="knopf knopf--termin" href="{{ salon.termin_url }}">Termin vereinbaren</a>
+
+      <details class="menu-klein">
+        <summary><span class="menu-klein__icon" aria-hidden="true"></span>Menü</summary>
+        <nav aria-label="Hauptmenü">
+          <ul>
+            {% for punkt in navigation %}
+            <li><a href="{{ punkt.url }}"{% if punkt.url == page.url %} aria-current="page"{% endif %}>{{ punkt.titel }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    {{ content | safe }}
+  </main>
+
+  <footer class="fuss">
+    <div class="fuss__innen">
+      <div class="fuss__block">
+        <img class="fuss__logo" src="/bilder/logo.png" alt="{{ salon.name }}" sizes="10rem" eleventy:widths="240,480">
+        <p class="fuss__slogan">{{ salon.slogan }}</p>
+        <address>
+          {{ salon.adresse.strasse }}<br>
+          {{ salon.adresse.plz }} {{ salon.adresse.ort }}
+        </address>
+      </div>
+
+      <div class="fuss__block">
+        <h2>Kontakt</h2>
+        <p>
+          <a href="tel:{{ salon.telefon_link }}">{{ salon.telefon }}</a><br>
+          <a href="mailto:{{ salon.email }}">{{ salon.email }}</a>
+        </p>
+        <p class="fuss__social">
+          <a href="{{ salon.instagram }}" aria-label="Instagram">{% include "icon-instagram.svg" %}</a>
+          <a href="{{ salon.facebook }}" aria-label="Facebook">{% include "icon-facebook.svg" %}</a>
+        </p>
+      </div>
+
+      <div class="fuss__block">
+        <h2>Öffnungszeiten</h2>
+        <dl class="zeiten">
+          {% for eintrag in oeffnungszeiten %}
+          <div><dt>{{ eintrag.tage }}</dt><dd>{{ eintrag.zeit }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+
+      <div class="fuss__block">
+        <h2>Termin</h2>
+        <a class="knopf knopf--hell" href="{{ salon.termin_url }}">Termin vereinbaren</a>
+      </div>
+    </div>
+
+    <div class="fuss__unten">
+      <p>© {{ "" | jahr }} {{ salon.name }}</p>
+      <p><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
+    </div>
+  </footer>
+</body>
+</html>

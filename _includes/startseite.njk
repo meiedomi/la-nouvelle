@@ -1,0 +1,24 @@
+---
+layout: basis.njk
+---
+<section class="hero">
+  <img class="hero__bild" src="/bilder/{{ hero.bild }}" alt="{{ hero.alt }}" loading="eager" fetchpriority="high" sizes="100vw">
+  <div class="hero__text">
+    <p class="hero__slogan">{{ salon.slogan }}</p>
+    <h1>{{ salon.zusatz }} in {{ salon.adresse.ort }}</h1>
+    <a class="knopf knopf--hell" href="{{ salon.termin_url }}">Termin vereinbaren</a>
+  </div>
+</section>
+
+<div class="seite">
+  <div class="text text--mitte">
+    {{ content | safe }}
+  </div>
+
+  {% include "bausteine.njk" %}
+
+  <a class="teaser" href="/la-biosthetique/">
+    <img src="/bilder/la-biosthetique-banner.jpg" alt="La Biosthétique Paris" sizes="(min-width: 70rem) 40rem, 90vw">
+    <span>Wir sind offizielles Depot von La Biosthétique</span>
+  </a>
+</div>

@@ -1,0 +1,181 @@
+# Preisliste für die Seite «Preise».
+#
+# Aufbau:
+#   kategorie:   Überschrift, z. B. Damen
+#   hinweis:     (freiwillig) Satz unter der Überschrift
+#   leistungen:  Liste der Leistungen
+#     name:         Name der Leistung
+#     beschreibung: (freiwillig) kurze Erklärung
+#     preise:       (freiwillig) ein oder mehrere Preise
+#       betrag:     nur die Zahl, z. B. 64 oder 6.50
+#       variante:   (freiwillig) z. B. kurz, mittel, lang
+#       ab: true    (freiwillig) zeigt «ab» vor dem Preis
+#     hinweis:      (freiwillig) Text nach dem Preis, z. B. «nach Aufwand»
+# Jede Leistung braucht mindestens einen Preis oder einen Hinweis.
+
+- kategorie: Damen
+  leistungen:
+    - name: Cut & Go
+      preise:
+        - betrag: 64
+      hinweis: mit Haarglanzpflege
+    - name: Haarschnitt
+      preise:
+        - betrag: 45
+      hinweis: bei Styling
+    - name: Waschen, Föhnen
+      preise:
+        - variante: Kurzhaar
+          ab: true
+          betrag: 44
+      hinweis: Langhaar nach Aufwand
+
+- kategorie: Herren
+  leistungen:
+    - name: Waschen, Kopfmassage, Schneiden, Föhnen
+      preise:
+        - betrag: 68
+    - name: Waschen, Maschinenschnitt mit Konturen
+      preise:
+        - betrag: 57
+    - name: Bart
+      preise:
+        - ab: true
+          betrag: 30
+    - name: Brauen formen
+      preise:
+        - ab: true
+          betrag: 5
+    - name: Bart mit Rasur
+      preise:
+        - ab: true
+          betrag: 50
+
+- kategorie: Girls & Boys
+  hinweis: Girls & Boys bis 20 Jahre erhalten 20 % Preisreduktion auf den Haarschnitt.
+  leistungen:
+    - name: Girls bis 7 Jahre
+      preise:
+        - betrag: 33
+    - name: Girls bis 12 Jahre
+      preise:
+        - betrag: 44
+    - name: Girls bis 16 Jahre
+      preise:
+        - betrag: 58
+    - name: Boys bis 7 Jahre
+      preise:
+        - betrag: 33
+    - name: Boys bis 12 Jahre
+      preise:
+        - betrag: 37
+    - name: Boys bis 16 Jahre
+      preise:
+        - betrag: 45
+
+- kategorie: Färben & Tönen
+  leistungen:
+    - name: Ansatz und Längen
+      preise:
+        - variante: Ansatz kurz
+          ab: true
+          betrag: 77
+        - variante: Ansatz und Längen, Farbe mittel
+          betrag: 85
+      hinweis: Langhaar Materialzuschlag nach Bedarf
+    - name: Tönung
+      preise:
+        - variante: kurz
+          betrag: 55
+        - variante: mittel
+          betrag: 60
+        - variante: lang
+          betrag: 65
+
+- kategorie: Mèches
+  leistungen:
+    - name: Folien-Mèches ganzer Kopf
+      beschreibung: Preis nach Beratung und Aufwand
+      preise:
+        - variante: kurz
+          ab: true
+          betrag: 85
+        - variante: mittel
+          betrag: 90
+        - variante: lang
+          ab: true
+          betrag: 110
+    - name: Balayage
+      preise:
+        - ab: true
+          betrag: 140
+    - name: Kammsträhnen
+      beschreibung: nach Aufwand
+      preise:
+        - ab: true
+          betrag: 45
+
+- kategorie: Dauerwelle
+  leistungen:
+    - name: Ganzer Kopf
+      preise:
+        - ab: true
+          betrag: 110
+
+- kategorie: Make-up
+  leistungen:
+    - name: Wimpern färben
+      preise:
+        - betrag: 28
+    - name: Brauen färben
+      preise:
+        - betrag: 16
+
+- kategorie: Specials
+  leistungen:
+    - name: Cut & Go
+      beschreibung: Beratung, Waschen, Schneiden ohne Föhnen
+      preise:
+        - variante: Kurzhaar
+          betrag: 65
+      hinweis: mit Glanzpflege
+    - name: Color & Go
+      beschreibung: Waschen, Färben ohne Föhnen
+      preise:
+        - variante: kurz
+          betrag: 105
+        - variante: lang
+          betrag: 120
+      hinweis: mit Conditioner
+    - name: Cut & Color
+      beschreibung: ohne Föhnen
+      preise:
+        - variante: kurz
+          betrag: 149
+        - variante: lang
+          betrag: 164
+    - name: Extensions
+      hinweis: Preis nach Aufwand, Beratung kostenlos
+
+- kategorie: Pflege
+  leistungen:
+    - name: Conditioner
+      preise:
+        - variante: mittel
+          betrag: 6.50
+        - variante: lang
+          betrag: 8.50
+    - name: Haarkur
+      preise:
+        - variante: mittel
+          betrag: 10
+        - variante: lang
+          betrag: 15
+    - name: Intensiv-Haarkur
+      preise:
+        - variante: kurz
+          betrag: 20
+        - variante: mittel
+          betrag: 25
+        - variante: lang
+          betrag: 35

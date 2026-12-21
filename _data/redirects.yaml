@@ -1,0 +1,11 @@
+# Weiterleitungen von alten Adressen der früheren Website auf die neuen Seiten.
+- von: /herrenfrisuren-2/
+  nach: /damen/
+- von: /herrenfrisuren/
+  nach: /herren/
+- von: /la-nouvelle-team/
+  nach: /team/
+- von: /personliche-beratung/
+  nach: /beratung/
+- von: /elementor-seite-546/
+  nach: /datenschutz/

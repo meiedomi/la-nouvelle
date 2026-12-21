@@ -1,0 +1,40 @@
+# Team-Mitglieder für die Seite «Team», in dieser Reihenfolge.
+#
+#   name:      Vor- und Nachname
+#   titel:     kurze Zeile unter dem Namen
+#   text:      (freiwillig) Fliesstext
+#   punkte:    (freiwillig) Liste mit Spezialgebieten
+#   bild:      Dateiname im Ordner bilder/
+#   bild_alt:  kurze Bildbeschreibung (für Blinde und Suchmaschinen)
+
+- name: Sylvia Oberholzer
+  titel: Expertise, Leidenschaft & Individualität
+  text: >-
+    Egal ob Typveränderung, klassischer Schnitt oder ein entspannendes
+    Beauty-Treatment: Sylvia und ihr Team sorgen mit viel Leidenschaft dafür,
+    dass jeder Besuch im Salon zu einem besonderen Erlebnis wird.
+  bild: team-sylvia-oberholzer.jpg
+  bild_alt: Porträt von Sylvia Oberholzer im Salon
+
+- name: Cristina Wespi
+  titel: Hairstylistin mit viel Flair für Ihre Schönheit und Haarpflege
+  punkte:
+    - Typgerechte Beratung in Form, Farbe und Schnitt für Damen
+    - Herrenhaarschnitte
+    - Dry-Cut-Technik
+    - Stetige Weiterbildung in Mèches und speziell in Balayage-Techniken
+    - Spezialisiert mit 2-jähriger Weiterbildung für verschiedene Formen von Haarersatz oder fehlendem Haar
+    - Extensions, spezialisiert auf verschiedene Techniken nach Bedarf für Länge oder Haarvolumen
+  bild: team-cristina-wespi.jpg
+  bild_alt: Porträt von Cristina Wespi
+
+- name: Marisa Patuto
+  titel: Hairstylistin mit viel Berufserfahrung und stetiger Weiterbildung in verschiedenen modischen Bereichen
+  punkte:
+    - Spezialisiert auf Herrenhaarschnitte
+    - Herrenhaarschnitte mit Formwellen
+    - Typgerechte Beratung in modischen Farb-, Mèches- und Balayage-Bereichen
+    - Glätten und Strecken von Lockenhaar mit Keratin auf natürlicher Basis
+    - Spezialisiert auf Kinderhaarschnitte
+  bild: team-marisa-patuto.jpg
+  bild_alt: Porträt von Marisa Patuto

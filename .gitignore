@@ -1,0 +1,5 @@
+node_modules/
+_site/
+.cache/
+# Arbeitsnotiz für die Entwicklung, gehört nicht ins Repo
+HANDOFF.md

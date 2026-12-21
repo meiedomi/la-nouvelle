@@ -1,0 +1,22 @@
+# Angaben zum Salon. Erscheinen in Kopf- und Fusszeile und auf der Beratungsseite.
+name: la nouvelle
+zusatz: Hair & Beauty
+slogan: wir machen schön
+
+adresse:
+  strasse: Hegnaustrasse 6
+  plz: "8602"
+  ort: Wangen
+
+# So wird die Nummer angezeigt:
+telefon: 043 495 50 00
+# Gleiche Nummer für den Anruf-Link (mit +41, ohne Leerzeichen und ohne die erste 0):
+telefon_link: "+41434955000"
+
+email: info@la-nouvelle.ch
+
+# Link zur Online-Terminbuchung (vip-agenda). Nicht ändern.
+termin_url: https://vip-agenda.ch/mobile/api.php?method=index&client_code=9d84bd5493ed83ec780c31d55c1065b07afa6fbc&ref=https%3A%2F%2Fwww.vip-agenda.ch%2Fclients%2Fla-nouvelle%2F
+
+instagram: https://www.instagram.com/coiffure.la.nouvelle/
+facebook: https://www.facebook.com/lanouvelle8603/

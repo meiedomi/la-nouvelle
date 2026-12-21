@@ -1,0 +1,17 @@
+# Menü oben auf jeder Seite, in dieser Reihenfolge.
+- titel: Startseite
+  url: /
+- titel: Damen
+  url: /damen/
+- titel: Herren
+  url: /herren/
+- titel: Haarpflege & Specials
+  url: /haarpflege-specials/
+- titel: Preise
+  url: /preise/
+- titel: La Biosthétique
+  url: /la-biosthetique/
+- titel: Team
+  url: /team/
+- titel: Beratung
+  url: /beratung/

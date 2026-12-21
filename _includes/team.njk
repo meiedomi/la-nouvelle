@@ -1,0 +1,31 @@
+---
+layout: basis.njk
+---
+<div class="seite">
+  <header class="seite__kopf">
+    <h1>{{ title }}</h1>
+    {% if untertitel %}<p class="untertitel">{{ untertitel }}</p>{% endif %}
+  </header>
+
+  <div class="text text--mitte">
+    {{ content | safe }}
+  </div>
+
+  <div class="team">
+    {% for person in team %}
+    <article class="person">
+      <img src="/bilder/{{ person.bild }}" alt="{{ person.bild_alt }}" sizes="(min-width: 48rem) 22rem, 100vw">
+      <div>
+        <h2>{{ person.name }}</h2>
+        <p class="person__titel">{{ person.titel }}</p>
+        {% if person.text %}<p>{{ person.text }}</p>{% endif %}
+        {% if person.punkte %}
+        <ul>
+          {% for punkt in person.punkte %}<li>{{ punkt }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>

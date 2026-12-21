@@ -1,0 +1,22 @@
+{
+  "name": "la-nouvelle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website des Coiffeur-Salons la nouvelle, Wangen bei Dübendorf",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "pruefen": "node scripts/pruefen.js",
+    "bilder": "node scripts/bilder-verkleinern.js"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy-img": "7.1.1",
+    "js-yaml": "5.6.1",
+    "sharp": "0.35.6"
+  }
+}

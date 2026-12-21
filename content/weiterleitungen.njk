@@ -1,0 +1,24 @@
+---
+pagination:
+  data: redirects
+  size: 1
+  alias: umleitung
+layout: false
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  permalink: "{{ umleitung.von }}"
+---
+{#- Der Path-Prefix wird bei href und beim refresh automatisch ergänzt. -#}
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <title>Weiterleitung</title>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ umleitung.nach }}">
+  <link rel="canonical" href="{{ einstellungen.siteUrl }}{{ umleitung.nach | htmlBaseUrl }}">
+</head>
+<body>
+  <p>Diese Seite ist umgezogen: <a href="{{ umleitung.nach }}">weiter zur neuen Seite</a>.</p>
+</body>
+</html>

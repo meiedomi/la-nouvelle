@@ -1,0 +1,39 @@
+---
+layout: basis.njk
+---
+<div class="seite">
+  <header class="seite__kopf">
+    <h1>{{ title }}</h1>
+    {% if untertitel %}<p class="untertitel">{{ untertitel }}</p>{% endif %}
+  </header>
+
+  <div class="text text--mitte">
+    {{ content | safe }}
+    <p><a class="knopf" href="{{ salon.termin_url }}">Termin buchen</a></p>
+  </div>
+
+  <div class="preisliste">
+    {% for kat in preise %}
+    <section class="preisgruppe">
+      <h2>{{ kat.kategorie }}</h2>
+      {% if kat.hinweis %}<p class="preisgruppe__hinweis">{{ kat.hinweis }}</p>{% endif %}
+      <ul>
+        {% for l in kat.leistungen %}
+        <li class="preis">
+          <div class="preis__name">
+            {{ l.name }}
+            {% if l.beschreibung %}<small>{{ l.beschreibung }}</small>{% endif %}
+          </div>
+          <div class="preis__betrag">
+            {% for p in l.preise %}
+            <span>{% if p.variante %}{{ p.variante }} {% endif %}{% if p.ab %}ab {% endif %}{{ p.betrag | chf }}</span>
+            {% endfor %}
+            {% if l.hinweis %}<small>{{ l.hinweis }}</small>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+</div>

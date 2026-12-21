@@ -1,0 +1,7 @@
+# Öffnungszeiten. Erscheinen in der Fusszeile jeder Seite.
+- tage: Montag
+  zeit: 08.30 bis 19.00 Uhr
+- tage: Dienstag bis Freitag
+  zeit: 08.30 bis 18.30 Uhr
+- tage: Samstag
+  zeit: geschlossen

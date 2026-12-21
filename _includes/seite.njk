@@ -1,0 +1,26 @@
+---
+layout: basis.njk
+---
+<div class="seite">
+  <header class="seite__kopf">
+    <h1>{{ title }}</h1>
+    {% if untertitel %}<p class="untertitel">{{ untertitel }}</p>{% endif %}
+  </header>
+
+  {% if kacheln %}
+  <section class="kacheln">
+    {% for k in kacheln %}
+    <figure class="kachel">
+      <img src="/bilder/{{ k.bild }}" alt="{{ k.alt }}" sizes="(min-width: 48rem) 34rem, 100vw">
+      <figcaption>{{ k.titel }}</figcaption>
+    </figure>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <div class="text">
+    {{ content | safe }}
+  </div>
+
+  {% include "bausteine.njk" %}
+</div>

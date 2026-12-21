@@ -1,0 +1,31 @@
+---
+layout: basis.njk
+---
+<div class="seite">
+  <header class="seite__kopf">
+    <h1>{{ title }}</h1>
+  </header>
+
+  <div class="text text--mitte">
+    {{ content | safe }}
+  </div>
+
+  <div class="kontaktkarten">
+    <a class="kontaktkarte" href="{{ salon.termin_url }}">
+      <span class="kontaktkarte__titel">Termin online buchen</span>
+      <span>vip-agenda</span>
+    </a>
+    <a class="kontaktkarte" href="tel:{{ salon.telefon_link }}">
+      <span class="kontaktkarte__titel">Anrufen</span>
+      <span>{{ salon.telefon }}</span>
+    </a>
+    <a class="kontaktkarte" href="mailto:{{ salon.email }}">
+      <span class="kontaktkarte__titel">E-Mail schreiben</span>
+      <span>{{ salon.email }}</span>
+    </a>
+    <div class="kontaktkarte">
+      <span class="kontaktkarte__titel">Besuchen</span>
+      <span>{{ salon.adresse.strasse }}, {{ salon.adresse.plz }} {{ salon.adresse.ort }}</span>
+    </div>
+  </div>
+</div>
