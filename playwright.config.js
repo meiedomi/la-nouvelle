@@ -15,6 +15,7 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}${EINSTELLUNGEN.pathPrefix}`,
   },
   projects: [
+    { name: "handy-klein", use: { ...devices["iPhone SE"], browserName: "chromium", viewport: { width: 320, height: 568 } } },
     { name: "handy", use: { ...devices["Pixel 7"], browserName: "chromium" } },
     { name: "tablet", use: { browserName: "chromium", viewport: { width: 820, height: 1180 } } },
     { name: "desktop", use: { browserName: "chromium", viewport: { width: 1280, height: 800 } } },

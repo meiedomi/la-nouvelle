@@ -52,9 +52,9 @@ export default function (eleventyConfig) {
     eleventyConfig.ignores.add(datei);
   }
 
-  // Preis als «CHF 64» bzw. «CHF 6.50»
+  // Preis als «CHF 64» bzw. «CHF 6.50» (geschütztes Leerzeichen: bricht nie um)
   eleventyConfig.addFilter("chf", (betrag) =>
-    Number.isInteger(betrag) ? `CHF ${betrag}` : `CHF ${betrag.toFixed(2)}`,
+    Number.isInteger(betrag) ? `CHF\u00a0${betrag}` : `CHF\u00a0${betrag.toFixed(2)}`,
   );
   eleventyConfig.addFilter("jahr", () => new Date().getFullYear());
 
