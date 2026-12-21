@@ -105,6 +105,7 @@ Vorher die komplette DNS-Zone im Hosttech-Kundenpanel exportieren.
 - [ ] Salon legt einen GitHub-Account oder eine Organisation an, **mit 2FA**
 - [ ] Settings → General → Transfer ownership; neuer Name z. B. `<salon>/la-nouvelle`
 - [ ] Nach dem Transfer: Pages-Quelle «GitHub Actions» prüfen, Prototyp-URL in diesem README anpassen
+- [ ] Prüfen, dass Pull Requests nur von Mitwirkenden erlaubt sind (Settings → General → Pull Requests; per API `pull_request_creation_policy: collaborators_only`)
 - [ ] Vor dem Go-Live `siteUrl` und `pathPrefix` passend setzen (bei eigener Domain `/`)
 - [ ] Codex (oder ein anderes Werkzeug) mit Zugriff auf das Repo einrichten
 - [ ] `BETREUER` in `.github/workflows/veroeffentlichen.yml` und «Technische Ansprechperson» oben anpassen
