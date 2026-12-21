@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { load as yamlLaden } from "js-yaml";
+import { FELDER } from "./felder.js";
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BILDER = join(WURZEL, "bilder");
@@ -18,9 +19,28 @@ export function pruefen() {
   const istText = (w) => typeof w === "string" && w.trim() !== "";
   const istListe = (w) => Array.isArray(w) && w.length > 0;
 
+  // Meldet Angaben, die im Aufbau (scripts/felder.js) nicht vorkommen
+  function felder(datei, wert, aufbau, wo = "") {
+    if (aufbau === true || wert === null || wert === undefined) return;
+    if (Array.isArray(aufbau)) {
+      if (Array.isArray(wert)) wert.forEach((w, i) => felder(datei, w, aufbau[0], `${wo}Eintrag ${i + 1}, `));
+      return;
+    }
+    if (typeof wert !== "object" || Array.isArray(wert)) return;
+    for (const [schluessel, inhalt] of Object.entries(wert)) {
+      if (!(schluessel in aufbau)) {
+        melde(datei, `${wo}unbekannte Angabe «${schluessel}». Vielleicht ein Tippfehler? Erlaubt sind: ${Object.keys(aufbau).join(", ")}.`);
+      } else {
+        felder(datei, inhalt, aufbau[schluessel], `${wo}${schluessel}: `);
+      }
+    }
+  }
+
   function yaml(datei) {
     try {
-      return yamlLaden(readFileSync(join(WURZEL, datei), "utf8"));
+      const wert = yamlLaden(readFileSync(join(WURZEL, datei), "utf8"));
+      if (FELDER[datei]) felder(datei, wert, FELDER[datei]);
+      return wert;
     } catch (e) {
       melde(datei, `Die Datei kann nicht gelesen werden. Meist fehlt ein Leerzeichen, ein Doppelpunkt oder die Einrückung stimmt nicht.\n  ${e.message.split("\n")[0]}`);
       return undefined;
@@ -152,7 +172,11 @@ export function pruefen() {
       melde(datei, `Der Kopf der Seite kann nicht gelesen werden.\n  ${e.message.split("\n")[0]}`);
       continue;
     }
+    felder(datei, kopf, FELDER.seite, "Kopf: ");
     if (!istText(kopf.title)) melde(datei, "Der Seitentitel («title») fehlt.");
+    if (kopf.layout !== undefined && kopf.layout !== false && !existsSync(join(WURZEL, "_includes", String(kopf.layout)))) {
+      melde(datei, `Das Layout «${kopf.layout}» gibt es im Ordner _includes/ nicht.`);
+    }
     if (kopf.hero) bild(datei, kopf.hero.bild, kopf.hero.alt, "Titelbild");
     for (const feld of ["galerie", "kacheln", "banner"]) {
       if (kopf[feld] === undefined) continue;

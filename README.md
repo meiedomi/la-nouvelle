@@ -6,6 +6,10 @@ Die Inhalte pflegt die Coiffeuse mit einem KI-Agenten (vorgesehen: OpenAI Codex)
 
 Prototyp: https://meiedomi.github.io/la-nouvelle/
 
+## Technische Ansprechperson
+
+Dominic Meier (GitHub `meiedomi`): Fragen zum KI-Setup, zu fehlschlagenden Prüfungen und Tests. Erhält automatisch ein Issue, wenn Tests oder Prüfungen geändert werden.
+
 ## Technik
 
 - [Eleventy](https://www.11ty.dev/) 3.1.8, Nunjucks-Layouts, Markdown für Fliesstext
@@ -13,6 +17,7 @@ Prototyp: https://meiedomi.github.io/la-nouvelle/
 - Bilder: `@11ty/eleventy-img` (Transform-Plugin), erzeugt WebP und Originalformat in mehreren Breiten aus `bilder/`
 - Hosting: GitHub Pages, Build und Deploy per GitHub Actions
 - Kein JavaScript im Browser, keine externen Schriften oder Dienste (Systemschriften)
+- Layout-Tests mit Playwright (nur Entwicklung und CI, nicht im Browser der Besucher)
 - Alle Versionen exakt gepinnt (`package.json`, `package-lock.json`, `.nvmrc`)
 
 ## Aufbau
@@ -23,12 +28,19 @@ Prototyp: https://meiedomi.github.io/la-nouvelle/
 | `_data/` | Salon, Öffnungszeiten, Preise, Team, Menü, Weiterleitungen | ja |
 | `bilder/` | Originalbilder (max. 3 MB, Dateinamen `a-z0-9-`) | ja |
 | `dateien/` | PDFs zum Herunterladen | ja |
-| `_includes/` | Layouts und Bausteine | nein |
-| `assets/` | CSS, Favicon | nein |
+| `_includes/` | Layouts und Bausteine | ja, mit Sorgfalt |
+| `assets/` | CSS, Favicon | ja, mit Sorgfalt |
+| `scripts/felder.js` | Erlaubte Angaben in Inhaltsdateien | ja, bei neuen Feldern |
 | `scripts/pruefen.js` | Validierung der Inhalte, läuft vor jedem Build | nein |
+| `scripts/html-pruefen.js` | Prüft die fertigen Seiten (Links, Bilder, Alt-Texte, Titel), läuft nach jedem Build | nein |
+| `tests/`, `playwright.config.js` | Layout-Tests auf Handy, Tablet, Desktop | nein |
+| `scripts/screenshots.js` | Screenshots für die Vorschau (`vorschau/`) | nein |
+| `scripts/vorschau-server.js` | Kleiner Webserver für `_site/` mit Path-Prefix | nein |
 | `scripts/bilder-verkleinern.js` | Verkleinert grosse Fotos, bereinigt Dateinamen | nein |
 | `eleventy.config.js` | Konfiguration inkl. Path-Prefix, Site-URL, noindex | nein |
-| `.github/workflows/` | Build und Deploy | nein |
+| `.github/workflows/` | Build, Tests, Deploy, Wächter | nein |
+
+Seit dem Entscheid, dass die Coiffeuse auch Gestaltung per KI ändern darf, gibt es keine technische Sperre auf Dateien. Der Schutz liegt in den Prüfungen und Tests (siehe Leitplanken).
 
 ## Lokal arbeiten
 
@@ -39,6 +51,10 @@ npm ci
 ```
 
 ```powershell
+npx playwright install chromium
+```
+
+```powershell
 npm run dev
 ```
 
@@ -46,14 +62,20 @@ Vorschau unter http://localhost:8080/la-nouvelle/.
 
 Weitere Befehle:
 
-- `npm run build`: Prüfung und Build nach `_site/`
-- `npm run pruefen`: nur die Inhaltsprüfung
+- `npm run build`: Inhaltsprüfung, Build nach `_site/`, HTML-Prüfung
+- `npm test`: Layout-Tests gegen das bestehende `_site/` (vorher builden; `npm run dev` nicht gleichzeitig laufen lassen, es überschreibt `_site/`)
+- `npm run pruefen`: Build und Layout-Tests zusammen
+- `npm run screenshots -- [seiten]`: Screenshots Handy/Desktop nach `vorschau/`
 - `npm run bilder`: grosse Bilder in `bilder/` verkleinern, Dateinamen bereinigen
+- `node scripts/pruefen.js`: nur die Inhaltsprüfung
 
 ## Leitplanken
 
-- **Prüfung im Build:** `scripts/pruefen.js` läuft über das Event `eleventy.before`. Es prüft unter anderem, dass Preise Zahlen sind, jede Leistung einen Namen hat, jedes referenzierte Bild existiert und einen Alt-Text hat, Menü und Weiterleitungen auf bestehende Seiten zeigen. Bei Fehlern bricht der Build mit einer verständlichen Meldung ab.
-- **Deploy nur bei grünem Build:** Der Workflow veröffentlicht nur, wenn `npm run build` erfolgreich war. Sonst bleibt die letzte Version online.
+- **Inhaltsprüfung vor dem Build:** `scripts/pruefen.js` (Event `eleventy.before`) prüft unter anderem, dass Preise Zahlen sind, jede Leistung einen Namen hat, jedes referenzierte Bild existiert und einen Alt-Text hat, Menü und Weiterleitungen auf bestehende Seiten zeigen, Layouts existieren. Unbekannte Angaben (Tippfehler in Feldnamen) sind Fehler; erlaubt ist, was in `scripts/felder.js` steht.
+- **HTML-Prüfung nach dem Build:** `scripts/html-pruefen.js` (Event `eleventy.after`) prüft die fertigen Seiten: genau eine `h1`, Titel, Alt-Texte, alle internen Links, Bilder und `srcset`-Einträge existieren und tragen den Path-Prefix.
+- **Layout-Tests:** `tests/layout.spec.js` öffnet jede Seite auf Handy, Tablet und Desktop und prüft allgemeine Regeln statt Pixeln: kein seitliches Überlaufen, keine leeren oder ungewollt überlappenden Elemente in Grid/Flex, keine verzerrten oder fehlenden Bilder, keine Konsolenfehler, Termin-Knopf im ersten Bildschirm. Gegengeprüft: Der frühere Fehler auf der Teamseite (`<source>` als Grid-Zelle) lässt 9 Tests scheitern.
+- **Deploy nur bei grünem Build und grünen Tests:** Sonst bleibt die letzte Version online. Bei Fehlern liegt der Testbericht als Artefakt «testbericht» am Workflow-Lauf.
+- **Wächter:** Ändert ein Push Tests, Prüfungen, Workflow oder Abhängigkeiten, eröffnet der Workflow ein Issue und weist es der technischen Ansprechperson zu (`BETREUER` im Workflow, aktuell `meiedomi`). Das blockiert nichts, macht aber ein Abschwächen der Tests sichtbar.
 - **Git als Undo:** kleine, deutsche Commits; rückgängig per `git revert`.
 
 ## Weiterleitungen
@@ -85,6 +107,7 @@ Vorher die komplette DNS-Zone im Hosttech-Kundenpanel exportieren.
 - [ ] Nach dem Transfer: Pages-Quelle «GitHub Actions» prüfen, Prototyp-URL in diesem README anpassen
 - [ ] Vor dem Go-Live `siteUrl` und `pathPrefix` passend setzen (bei eigener Domain `/`)
 - [ ] Codex (oder ein anderes Werkzeug) mit Zugriff auf das Repo einrichten
+- [ ] `BETREUER` in `.github/workflows/veroeffentlichen.yml` und «Technische Ansprechperson» oben anpassen
 
 ## Offene Punkte
 

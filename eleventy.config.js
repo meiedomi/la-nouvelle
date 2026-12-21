@@ -2,10 +2,11 @@ import { HtmlBasePlugin } from "@11ty/eleventy";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import { load as yamlLaden } from "js-yaml";
 import { pruefen } from "./scripts/pruefen.js";
+import { htmlPruefen } from "./scripts/html-pruefen.js";
 
 // Einstellungen für Prototyp und Go-Live.
 // Beim Go-Live: pathPrefix "/", siteUrl "https://la-nouvelle.ch", noindex false.
-const EINSTELLUNGEN = {
+export const EINSTELLUNGEN = {
   pathPrefix: "/la-nouvelle/",
   siteUrl: "https://meiedomi.github.io",
   noindex: true,
@@ -18,6 +19,10 @@ export default function (eleventyConfig) {
 
   // Inhalte vor jedem Build prüfen; bei Fehlern bricht der Build ab
   eleventyConfig.on("eleventy.before", () => pruefen());
+  // Fertige Seiten prüfen: Links, Bilder, Titel
+  eleventyConfig.on("eleventy.after", ({ directories }) =>
+    htmlPruefen(directories.output, EINSTELLUNGEN.pathPrefix),
+  );
 
   // Bilder aus bilder/ automatisch verkleinern und als WebP ausliefern
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
@@ -43,7 +48,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("assets/");
   eleventyConfig.addWatchTarget("bilder/");
 
-  for (const datei of ["README.md", "AGENTS.md", "HANDOFF.md"]) {
+  for (const datei of ["README.md", "AGENTS.md", "HANDOFF.md", "tests/**", "test-results/**", "playwright-report/**", "vorschau/**"]) {
     eleventyConfig.ignores.add(datei);
   }
 

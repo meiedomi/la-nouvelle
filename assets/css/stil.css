@@ -32,6 +32,7 @@ body {
   line-height: 1.65;
   color: var(--text);
   background: var(--weiss);
+  overflow-wrap: break-word; /* lange Links umbrechen statt die Seite zu verbreitern */
 }
 
 img { max-width: 100%; height: auto; display: block; }

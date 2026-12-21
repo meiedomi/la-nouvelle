@@ -10,7 +10,9 @@
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",
-    "pruefen": "node scripts/pruefen.js",
+    "test": "playwright test",
+    "pruefen": "npm run build && playwright test",
+    "screenshots": "node scripts/screenshots.js",
     "bilder": "node scripts/bilder-verkleinern.js"
   },
   "dependencies": {
@@ -18,5 +20,8 @@
     "@11ty/eleventy-img": "7.1.1",
     "js-yaml": "5.6.1",
     "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
   }
 }

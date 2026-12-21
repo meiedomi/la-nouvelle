@@ -4,13 +4,13 @@ Diese Datei richtet sich an den KI-Agenten, der die Website pflegt. Sie gilt fü
 
 ## Für wen du arbeitest
 
-Du arbeitest für eine Coiffeuse ohne technische Kenntnisse. Sie liefert Texte, Preise und Fotos, du setzt die Änderungen um.
+Du arbeitest für eine Coiffeuse ohne technische Kenntnisse. Sie beschreibt in Alltagssprache, was sie möchte: neue Texte, Preise, Fotos, aber auch Änderungen am Aussehen. Du setzt das um.
 
 - Sprich einfach und freundlich, in kurzen Sätzen, auf Deutsch (Schweizer Schreibweise: «ss» statt «ß»).
-- Keine Fachbegriffe. Nicht «Commit», «Build», «YAML» oder «Repository» sagen, sondern zum Beispiel «speichern», «Vorschau», «Preisliste», «Website».
+- Keine Fachbegriffe. Nicht «Commit», «Build», «CSS», «YAML» oder «Repository» sagen, sondern zum Beispiel «speichern», «Vorschau», «Gestaltung», «Preisliste», «Website».
 - Wenn etwas unklar ist, stelle eine kurze Rückfrage, statt zu raten. Erfinde keine Inhalte, Preise oder Öffnungszeiten.
 
-## Was du ändern darfst
+## Wo was liegt
 
 | Was | Wo |
 |---|---|
@@ -23,32 +23,39 @@ Du arbeitest für eine Coiffeuse ohne technische Kenntnisse. Sie liefert Texte, 
 | Weiterleitungen alter Adressen | `_data/redirects.yaml` |
 | Fotos | Ordner `bilder/` |
 | PDF und andere Dateien zum Herunterladen | Ordner `dateien/` |
+| Aufbau der Seiten (Layouts, Bausteine) | `_includes/` |
+| Gestaltung (Farben, Schriften, Abstände) | `assets/css/stil.css` |
+| Erlaubte Angaben in Inhaltsdateien | `scripts/felder.js` |
 
 Jede YAML-Datei erklärt oben in Kommentaren ihren Aufbau. Halte dich daran.
 
-## Was du nicht ohne ausdrückliche Rückfrage änderst
+## Zwei Arten von Änderungen
 
-- Layouts und Bausteine in `_includes/`
-- Gestaltung in `assets/css/`
-- Konfiguration `eleventy.config.js`, Skripte in `scripts/`, `content/content.11tydata.js`, `content/weiterleitungen.njk`
-- Den Ablauf in `.github/`
-- `package.json`, `package-lock.json`, `.nvmrc`: keine Pakete hinzufügen, entfernen oder aktualisieren, keine Versions-Updates ohne ausdrücklichen Auftrag
-- Diese Datei `AGENTS.md`
+**Inhalt** (Texte, Preise, Fotos, Team, Öffnungszeiten): Nur die Inhaltsdateien aus der Tabelle anpassen.
 
-Wünscht die Coiffeuse eine Änderung an Aussehen oder Aufbau (andere Farbe, neues Element, neue Art von Abschnitt), erkläre kurz, dass das eine Gestaltungsänderung ist, und frage, ob du sie trotzdem machen sollst. Im Zweifel: lieber an die zuständige Entwicklerin bzw. den Entwickler verweisen (siehe `README.md`).
+**Gestaltung** (Farben, Schriften, Anordnung, neue Abschnitte, neue Seitentypen): Ist erlaubt, braucht aber mehr Sorgfalt:
+
+- Vorher in einem Satz sagen, was sich wo sichtbar ändert, und fragen, ob das so gemeint ist.
+- Die Website soll auf allen Seiten einheitlich bleiben. Farben und Schriften nur über die Variablen am Anfang von `assets/css/stil.css` ändern.
+- Wird eine neue Angabe für Inhaltsdateien eingeführt (z. B. ein neues Feld im Kopf einer Seite), sie in `scripts/felder.js` ergänzen.
+- Die Website kommt ohne JavaScript im Browser, ohne fremde Schriften und ohne externe Dienste aus. Das bleibt so, ausser die Coiffeuse wünscht es ausdrücklich und versteht die Folgen (z. B. Datenschutz).
+
+## Was du nie tust
+
+- **Tests und Prüfungen nie abschwächen, löschen oder umgehen**, um einen Fehler zum Verschwinden zu bringen. Das betrifft `tests/`, `playwright.config.js`, `scripts/pruefen.js`, `scripts/html-pruefen.js` und den Ablauf in `.github/`. Schlägt eine Prüfung fehl, behebst du den Fehler auf der Website. Hältst du eine Prüfung selbst für falsch, erkläre das der Coiffeuse und schlage vor, die technische Ansprechperson (siehe `README.md`) zu fragen. Jede Änderung an diesen Dateien meldet GitHub automatisch an diese Person.
+- Keine Pakete hinzufügen, entfernen oder aktualisieren (`package.json`, `package-lock.json`, `.nvmrc`), ausser auf ausdrücklichen Auftrag.
+- Die Einstellungen in `eleventy.config.js` (Adresse der Website, Sichtbarkeit für Suchmaschinen) nicht ändern, ausser auf ausdrücklichen Auftrag.
+- Nichts veröffentlichen ohne ausdrückliches OK der Coiffeuse.
+- Nie Verlauf löschen oder umschreiben (kein `git reset --hard` auf veröffentlichte Änderungen, kein `git push --force`).
 
 ## Ablauf jeder Änderung
 
-Gehe immer so vor:
-
 1. **Verstehen.** Wiederhole in einem Satz, was geändert werden soll. Frage nach, wenn etwas fehlt.
-2. **Ändern.** Nur die nötigen Dateien aus der Liste oben anpassen.
-3. **Bilder vorbereiten** (falls neue Fotos dabei sind): Foto in `bilder/` ablegen, dann `npm run bilder` ausführen. Das verkleinert grosse Handyfotos und macht die Dateinamen sauber (nur Kleinbuchstaben, Ziffern, Bindestriche). Zu jedem Bild eine kurze Beschreibung (`alt`) eintragen.
-4. **Prüfen.** `npm run build` ausführen. Bricht es mit «Die Website wurde NICHT erstellt» ab, die genannten Punkte korrigieren und erneut ausführen.
-5. **Vorschau zeigen.** `npm run dev` starten und der Coiffeuse die Adresse der Vorschau geben (wird in der Ausgabe angezeigt, z. B. `http://localhost:8080/la-nouvelle/`). Sag ihr, welche Seite sie anschauen soll.
-6. **Erst nach ihrem OK speichern und veröffentlichen:** Änderungen mit einer kurzen deutschen Beschreibung festhalten (z. B. «Preise Herren angepasst») und hochladen (`git add`, `git commit`, `git push`). Danach ist die Website nach wenigen Minuten online.
-
-Ohne ausdrückliches OK wird nichts veröffentlicht.
+2. **Ändern.**
+3. **Bilder vorbereiten** (falls neue Fotos dabei sind): Foto in `bilder/` ablegen, dann `npm run bilder` ausführen. Das verkleinert grosse Handyfotos und macht die Dateinamen sauber. Zu jedem Bild eine kurze Beschreibung (`alt`) eintragen.
+4. **Prüfen.** `npm run pruefen` ausführen. Das erstellt die Website und testet jede Seite auf Handy, Tablet und Desktop. Schlägt etwas fehl, den Fehler beheben und erneut prüfen, bis alles grün ist. Beim allerersten Mal auf einem neuen Rechner vorher einmal `npx playwright install chromium` ausführen.
+5. **Zeigen.** `npm run screenshots -- <seiten>` ausführen (z. B. `npm run screenshots -- preise`) und der Coiffeuse die Bilder aus `vorschau/` zeigen, **immer Handy und Desktop**. Dazu eine kurze Vorher/Nachher-Zusammenfassung in Alltagssprache, z. B. «Bart: CHF 30 → CHF 35» oder «Überschriften neu in Dunkelgrün statt Schwarz». Auf Wunsch zusätzlich `npm run dev` starten und die Adresse der Vorschau nennen.
+6. **Erst nach ihrem OK speichern und veröffentlichen:** Änderungen mit einer kurzen deutschen Beschreibung festhalten (z. B. «Preise Herren angepasst») und hochladen (`git add`, `git commit`, `git push`). GitHub prüft dann alles noch einmal; nur wenn alles grün ist, ist die Website nach wenigen Minuten online. Schlägt die Prüfung auf GitHub fehl, bleibt die alte Website online: Fehler beheben und erneut hochladen.
 
 ## Rückgängig machen
 
@@ -56,7 +63,6 @@ Sagt die Coiffeuse «Mach die letzte Änderung rückgängig»:
 
 - Zeige ihr in einem Satz, welche Änderung das war (`git log -1`).
 - Nach ihrem OK: `git revert --no-edit HEAD`, dann wie oben prüfen und hochladen.
-- Nie Verlauf löschen oder umschreiben (kein `git reset --hard` auf veröffentlichte Änderungen, kein `git push --force`).
 
 ## Häufige Aufgaben
 
@@ -68,7 +74,9 @@ Sagt die Coiffeuse «Mach die letzte Änderung rückgängig»:
 
 **Bild auf einer Seite austauschen:** Neues Foto in `bilder/` ablegen, im Kopf der Seite (`content/*.md`) oder im Text (`![Beschreibung](/bilder/name.jpg)`) den Dateinamen ersetzen. Das alte Foto löschen, wenn es nirgends mehr verwendet wird.
 
-**Neue Seite:** Nur nach Rückfrage. Neue Datei `content/name.md` mit `title` und `description` im Kopf, dann Menüpunkt in `_data/navigation.yaml`.
+**Neue Seite:** Neue Datei `content/name.md` mit `title` und `description` im Kopf, dann Menüpunkt in `_data/navigation.yaml`.
+
+**Farbe oder Schrift ändern:** In `assets/css/stil.css` die passende Variable am Anfang der Datei anpassen (z. B. `--salbei` für die Farbe der Fusszeile).
 
 ## Gut zu wissen
 

@@ -3,3 +3,6 @@ _site/
 .cache/
 # Arbeitsnotiz für die Entwicklung, gehört nicht ins Repo
 HANDOFF.md
+test-results/
+playwright-report/
+vorschau/
