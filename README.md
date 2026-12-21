@@ -2,7 +2,7 @@
 
 Statische Website des Coiffeur-Salons «la nouvelle» (Hair & Beauty, Wangen bei Dübendorf). Ersetzt die WordPress/Elementor-Seite auf https://la-nouvelle.ch/.
 
-Die Inhalte pflegt die Coiffeuse mit einem KI-Agenten (vorgesehen: OpenAI Codex). Die Regeln für den Agenten stehen in [AGENTS.md](AGENTS.md). Das Projekt ist werkzeugneutral; es gibt keine anbieterspezifischen Dateien.
+Die Inhalte pflegt die Coiffeuse mit einem KI-Agenten, vorgesehen ist der Copilot-Agent direkt auf GitHub (im Browser, ohne Installation). Die Regeln für den Agenten stehen in [AGENTS.md](AGENTS.md), die Anleitung für die Coiffeuse in [MERKBLATT.md](MERKBLATT.md). Das Projekt ist werkzeugneutral; es gibt keine anbieterspezifischen Dateien, ein lokaler Agent (z. B. Codex) funktioniert genauso.
 
 Prototyp: https://meiedomi.github.io/la-nouvelle/
 
@@ -95,14 +95,29 @@ Vorher die komplette DNS-Zone im Hosttech-Kundenpanel exportieren.
 - [ ] Alte URLs testen (z. B. `/herrenfrisuren-2/` → `/damen/`)
 - [ ] Alte WordPress-Installation bei Hosttech erst nach erfolgreichem Go-Live abschalten; vorher Backup ziehen
 
-## Repo an den Salon übertragen
+## Übergabe an den Salon
 
-- [ ] Salon legt einen GitHub-Account oder eine Organisation an, **mit 2FA**
-- [ ] Settings → General → Transfer ownership; neuer Name z. B. `<salon>/la-nouvelle`
-- [ ] Nach dem Transfer: Pages-Quelle «GitHub Actions» prüfen, Prototyp-URL in diesem README anpassen
-- [ ] Prüfen, dass Pull Requests nur von Mitwirkenden erlaubt sind (Settings → General → Pull Requests; per API `pull_request_creation_policy: collaborators_only`)
-- [ ] Vor dem Go-Live `siteUrl` und `pathPrefix` passend setzen (bei eigener Domain `/`)
-- [ ] Codex (oder ein anderes Werkzeug) mit Zugriff auf das Repo einrichten
+Konto und Abo (gemeinsam mit der Coiffeuse):
+
+- [ ] Eigenes GitHub-Konto der Coiffeuse, **mit Zwei-Faktor-Anmeldung** (Passkey oder Authenticator-App); Wiederherstellungscodes ausdrucken und im Salon ablegen
+- [ ] Copilot auf ihrem Konto abschliessen: Für den Cloud-Agenten braucht es nach heutigem Stand Pro; vorher in der [Planübersicht](https://docs.github.com/en/copilot/get-started/plans) prüfen
+
+Repo übertragen:
+
+- [ ] Settings → General → Transfer ownership auf ihr Konto; der bisherige Besitzer verliert damit den Zugriff (bei Bedarf lädt sie jemanden als Mitwirkenden ein)
+- [ ] Settings → Pages: Quelle «GitHub Actions»
+- [ ] Actions aktiv; Copilot-Agent für das Repo freigeschaltet
+- [ ] Pull Requests nur von Mitwirkenden (Settings → General → Pull Requests; per API `pull_request_creation_policy: collaborators_only`)
+- [ ] Neue Prototyp-Adresse `https://<konto>.github.io/la-nouvelle/`: `siteUrl` in `eleventy.config.js` und die Adresse oben in diesem README anpassen (gut als erster Auftrag an den Agenten)
+
+Gemeinsamer Probelauf (siehe [MERKBLATT.md](MERKBLATT.md)):
+
+- [ ] Kleine Änderung über «Agents» beauftragen, Ablauf mit Rückfrage und OK beobachten
+- [ ] Unter «Actions» freigeben («Approve») und Ergebnis auf der Website ansehen
+- [ ] «Mach die letzte Änderung rückgängig» einmal üben
+- [ ] Einmal einen Fehler provozieren (z. B. Bild ohne Beschreibung) und zeigen, dass die alte Website online bleibt
+- [ ] Foto hochladen üben (noch nicht getestet: Upload über die GitHub-Oberfläche, danach Auftrag an den Agenten)
+- [ ] Lesezeichen setzen: Agents, Actions, Website
 
 ## Offene Punkte
 

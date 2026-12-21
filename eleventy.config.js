@@ -48,7 +48,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("assets/");
   eleventyConfig.addWatchTarget("bilder/");
 
-  for (const datei of ["README.md", "AGENTS.md", "HANDOFF.md", "tests/**", "test-results/**", "playwright-report/**", "vorschau/**"]) {
+  for (const datei of ["README.md", "AGENTS.md", "MERKBLATT.md", "HANDOFF.md", "tests/**", "test-results/**", "playwright-report/**", "vorschau/**"]) {
     eleventyConfig.ignores.add(datei);
   }
 
