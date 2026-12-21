@@ -41,7 +41,7 @@
     - name: Bart
       preise:
         - ab: true
-          betrag: 30
+          betrag: 35
     - name: Brauen formen
       preise:
         - ab: true
