@@ -94,6 +94,6 @@ Vorher die komplette DNS-Zone im Hosttech-Kundenpanel exportieren.
 - **Impressum:** Firmenname/Rechtsform prüfen (Startseite nennt neu «Sylvia Oberholzer & Cristina Wespi KLG», Impressum noch «Coiffure la nouvelle Oberholzer»).
 - **Datenschutzerklärung:** an die neue Website anpassen und prüfen lassen (Hosting GitHub/USA, Abschnitte zu Google/Meta/WhatsApp entfernt, vip-agenda).
 - **Öffnungszeiten:** wie auf der alten Seite übernommen (Mo 08.30–19.00, Di–Fr 08.30–18.30, Sa geschlossen); mit dem Salon bestätigen.
-- **Team:** Die alte Navigation verlinkt noch «Sandra Gübeli» (`/?page_id=688`); auf der Teamseite nicht mehr aufgeführt, daher weggelassen.
+- **Team:** Übernommen sind nur die sichtbaren Personen (Sylvia Oberholzer, Cristina Wespi). Auf der alten Seite sind zusätzlich ausgeblendet: der Abschnitt zu Marisa Patuto und das Menü mit «Sandra Gübeli» (`/?page_id=688`). Mit dem Salon bestätigen.
 - **Kleine Korrekturen gegenüber der alten Seite:** offensichtliche Tippfehler korrigiert (z. B. «Kontuen», «Jare», «Spacial», «Ballayage», «Kammstränen», «Dray Cut»).
 - **Salon-Account bei GitHub** (mit 2FA) und Übertragung des Repos.
