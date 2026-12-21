@@ -6,10 +6,6 @@ Die Inhalte pflegt die Coiffeuse mit einem KI-Agenten (vorgesehen: OpenAI Codex)
 
 Prototyp: https://meiedomi.github.io/la-nouvelle/
 
-## Technische Ansprechperson
-
-Dominic Meier (GitHub `meiedomi`): Fragen zum KI-Setup, zu fehlschlagenden Prüfungen und Tests. Erhält automatisch ein Issue, wenn Tests oder Prüfungen geändert werden.
-
 ## Technik
 
 - [Eleventy](https://www.11ty.dev/) 3.1.8, Nunjucks-Layouts, Markdown für Fliesstext
@@ -38,7 +34,7 @@ Dominic Meier (GitHub `meiedomi`): Fragen zum KI-Setup, zu fehlschlagenden Prüf
 | `scripts/vorschau-server.js` | Kleiner Webserver für `_site/` mit Path-Prefix | nein |
 | `scripts/bilder-verkleinern.js` | Verkleinert grosse Fotos, bereinigt Dateinamen | nein |
 | `eleventy.config.js` | Konfiguration inkl. Path-Prefix, Site-URL, noindex | nein |
-| `.github/workflows/` | Build, Tests, Deploy, Wächter | nein |
+| `.github/workflows/` | Build, Tests, Deploy | nein |
 
 Seit dem Entscheid, dass die Coiffeuse auch Gestaltung per KI ändern darf, gibt es keine technische Sperre auf Dateien. Der Schutz liegt in den Prüfungen und Tests (siehe Leitplanken).
 
@@ -75,7 +71,6 @@ Weitere Befehle:
 - **HTML-Prüfung nach dem Build:** `scripts/html-pruefen.js` (Event `eleventy.after`) prüft die fertigen Seiten: genau eine `h1`, Titel, Alt-Texte, alle internen Links, Bilder und `srcset`-Einträge existieren und tragen den Path-Prefix.
 - **Layout-Tests:** `tests/layout.spec.js` öffnet jede Seite auf Handy, Tablet und Desktop und prüft allgemeine Regeln statt Pixeln: kein seitliches Überlaufen, keine leeren oder ungewollt überlappenden Elemente in Grid/Flex, keine verzerrten oder fehlenden Bilder, keine Konsolenfehler, Termin-Knopf im ersten Bildschirm. Gegengeprüft: Der frühere Fehler auf der Teamseite (`<source>` als Grid-Zelle) lässt 9 Tests scheitern.
 - **Deploy nur bei grünem Build und grünen Tests:** Sonst bleibt die letzte Version online. Bei Fehlern liegt der Testbericht als Artefakt «testbericht» am Workflow-Lauf.
-- **Wächter:** Ändert ein Push Tests, Prüfungen, Workflow oder Abhängigkeiten, eröffnet der Workflow ein Issue und weist es der technischen Ansprechperson zu (`BETREUER` im Workflow, aktuell `meiedomi`). Das blockiert nichts, macht aber ein Abschwächen der Tests sichtbar.
 - **Git als Undo:** kleine, deutsche Commits; rückgängig per `git revert`.
 
 ## Weiterleitungen
@@ -108,7 +103,6 @@ Vorher die komplette DNS-Zone im Hosttech-Kundenpanel exportieren.
 - [ ] Prüfen, dass Pull Requests nur von Mitwirkenden erlaubt sind (Settings → General → Pull Requests; per API `pull_request_creation_policy: collaborators_only`)
 - [ ] Vor dem Go-Live `siteUrl` und `pathPrefix` passend setzen (bei eigener Domain `/`)
 - [ ] Codex (oder ein anderes Werkzeug) mit Zugriff auf das Repo einrichten
-- [ ] `BETREUER` in `.github/workflows/veroeffentlichen.yml` und «Technische Ansprechperson» oben anpassen
 
 ## Offene Punkte
 

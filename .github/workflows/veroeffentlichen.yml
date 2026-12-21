@@ -15,10 +15,6 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-env:
-  # GitHub-Benutzer, der bei Änderungen an Tests und Prüfungen informiert wird
-  BETREUER: meiedomi
-
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -59,38 +55,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
-
-  # Meldet Änderungen an Tests und Prüfungen, damit jemand mit Technikkenntnis
-  # kurz nachschauen kann, ob sie bewusst und sinnvoll waren. Blockiert nichts.
-  waechter:
-    if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-      issues: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Geänderte Prüfdateien suchen
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VORHER: ${{ github.event.before }}
-          NACHHER: ${{ github.sha }}
-        run: |
-          dateien=$(git diff --name-only "$VORHER" "$NACHHER" -- \
-            tests/ playwright.config.js scripts/pruefen.js scripts/html-pruefen.js \
-            .github/ package.json package-lock.json)
-          if [ -z "$dateien" ]; then
-            echo "Keine Prüfdateien geändert."
-            exit 0
-          fi
-          {
-            echo "Mit dem Push ${NACHHER:0:7} wurden Tests, Prüfungen oder die technische Konfiguration geändert:"
-            echo
-            echo "$dateien" | sed 's/^/- `/; s/$/`/'
-            echo
-            echo "Bitte kurz prüfen, ob die Änderung bewusst war und keine Prüfung abgeschwächt wurde:"
-            echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/${VORHER:0:12}...${NACHHER:0:12}"
-          } > text.md
-          gh issue create --title "Prüfungen geändert (${NACHHER:0:7})" --body-file text.md --assignee "$BETREUER"

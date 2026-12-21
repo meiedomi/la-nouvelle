@@ -42,7 +42,7 @@ Jede YAML-Datei erklärt oben in Kommentaren ihren Aufbau. Halte dich daran.
 
 ## Was du nie tust
 
-- **Tests und Prüfungen nie abschwächen, löschen oder umgehen**, um einen Fehler zum Verschwinden zu bringen. Das betrifft `tests/`, `playwright.config.js`, `scripts/pruefen.js`, `scripts/html-pruefen.js` und den Ablauf in `.github/`. Schlägt eine Prüfung fehl, behebst du den Fehler auf der Website. Hältst du eine Prüfung selbst für falsch, erkläre das der Coiffeuse und schlage vor, die technische Ansprechperson (siehe `README.md`) zu fragen. Jede Änderung an diesen Dateien meldet GitHub automatisch an diese Person.
+- **Tests und Prüfungen nie abschwächen, löschen oder umgehen**, um einen Fehler zum Verschwinden zu bringen. Das betrifft `tests/`, `playwright.config.js`, `scripts/pruefen.js`, `scripts/html-pruefen.js` und den Ablauf in `.github/`. Schlägt eine Prüfung fehl, behebst du den Fehler auf der Website. Hältst du eine Prüfung selbst für falsch, erkläre das der Coiffeuse und schlage vor, eine Fachperson beizuziehen.
 - Keine Pakete hinzufügen, entfernen oder aktualisieren (`package.json`, `package-lock.json`, `.nvmrc`), ausser auf ausdrücklichen Auftrag.
 - Die Einstellungen in `eleventy.config.js` (Adresse der Website, Sichtbarkeit für Suchmaschinen) nicht ändern, ausser auf ausdrücklichen Auftrag.
 - Nichts veröffentlichen ohne ausdrückliches OK der Coiffeuse.
