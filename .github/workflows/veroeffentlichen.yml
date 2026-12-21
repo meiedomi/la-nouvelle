@@ -27,9 +27,7 @@ jobs:
       - run: npm ci
       - name: Inhalte prüfen und Website erstellen
         run: npm run build
-      - name: Browser für Layout-Tests installieren
-        run: npx playwright install --with-deps chromium
-      - name: Layout-Tests (Handy, Tablet, Desktop)
+      - name: Layout-Tests (Handy, Tablet, Desktop, mit dem vorinstallierten Chrome)
         run: npx playwright test
       - name: Testbericht bei Fehlern sichern
         if: failure()

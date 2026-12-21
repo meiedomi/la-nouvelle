@@ -4,6 +4,9 @@ import { defineConfig, devices } from "@playwright/test";
 import { EINSTELLUNGEN } from "./eleventy.config.js";
 
 const PORT = 4173;
+// Auf GitHub den dort vorinstallierten Chrome verwenden (spart die Browser-Installation),
+// lokal das Chromium von Playwright («npx playwright install chromium»).
+const BROWSER = process.env.CI ? { browserName: "chromium", channel: "chrome" } : { browserName: "chromium" };
 
 export default defineConfig({
   testDir: "tests",
@@ -15,10 +18,10 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}${EINSTELLUNGEN.pathPrefix}`,
   },
   projects: [
-    { name: "handy-klein", use: { ...devices["iPhone SE"], browserName: "chromium", viewport: { width: 320, height: 568 } } },
-    { name: "handy", use: { ...devices["Pixel 7"], browserName: "chromium" } },
-    { name: "tablet", use: { browserName: "chromium", viewport: { width: 820, height: 1180 } } },
-    { name: "desktop", use: { browserName: "chromium", viewport: { width: 1280, height: 800 } } },
+    { name: "handy-klein", use: { ...devices["iPhone SE"], ...BROWSER, viewport: { width: 320, height: 568 } } },
+    { name: "handy", use: { ...devices["Pixel 7"], ...BROWSER } },
+    { name: "tablet", use: { ...BROWSER, viewport: { width: 820, height: 1180 } } },
+    { name: "desktop", use: { ...BROWSER, viewport: { width: 1280, height: 800 } } },
   ],
   webServer: {
     command: `node scripts/vorschau-server.js ${PORT}`,
