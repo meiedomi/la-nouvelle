@@ -2,7 +2,7 @@
 
 Statische Website des Coiffeur-Salons «la nouvelle» (Hair & Beauty, Wangen bei Dübendorf). Ersetzt die WordPress/Elementor-Seite auf https://la-nouvelle.ch/.
 
-Die Inhalte pflegt die Coiffeuse mit einem KI-Agenten, vorgesehen ist der Copilot-Agent direkt auf GitHub (im Browser, ohne Installation). Die Regeln für den Agenten stehen in [AGENTS.md](AGENTS.md), die Anleitung für die Coiffeuse in [MERKBLATT.md](MERKBLATT.md). Das Projekt ist werkzeugneutral; es gibt keine anbieterspezifischen Dateien, ein lokaler Agent (z. B. Codex) funktioniert genauso.
+Die Inhalte pflegt die Coiffeuse mit einem KI-Agenten auf ihrem Rechner, vorgesehen ist OpenAI Codex. Die Regeln für den Agenten stehen in [AGENTS.md](AGENTS.md), die Anleitung für die Coiffeuse in [MERKBLATT.md](MERKBLATT.md). Das Projekt ist werkzeugneutral; es gibt keine anbieterspezifischen Dateien. GitHub dient nur als Ablage, für die Prüfung und für die Veröffentlichung.
 
 Prototyp: https://meiedomi.github.io/la-nouvelle/
 
@@ -97,27 +97,80 @@ Vorher die komplette DNS-Zone im Hosttech-Kundenpanel exportieren.
 
 ## Übergabe an den Salon
 
-Konto und Abo (gemeinsam mit der Coiffeuse):
+Konten (gemeinsam mit der Coiffeuse):
 
-- [ ] Eigenes GitHub-Konto der Coiffeuse, **mit Zwei-Faktor-Anmeldung** (Passkey oder Authenticator-App); Wiederherstellungscodes ausdrucken und im Salon ablegen
-- [ ] Copilot auf ihrem Konto abschliessen: Für den Cloud-Agenten braucht es nach heutigem Stand Pro; vorher in der [Planübersicht](https://docs.github.com/en/copilot/get-started/plans) prüfen
+- [ ] Eigenes GitHub-Konto, **mit Zwei-Faktor-Anmeldung** (Passkey oder Authenticator-App); Wiederherstellungscodes ausdrucken und im Salon ablegen
+- [ ] ChatGPT-Konto; welcher Plan genügt, steht unter [Codex mit ChatGPT-Plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
 
 Repo übertragen:
 
-- [ ] Settings → General → Transfer ownership auf ihr Konto; der bisherige Besitzer verliert damit den Zugriff (bei Bedarf lädt sie jemanden als Mitwirkenden ein)
-- [ ] Settings → Pages: Quelle «GitHub Actions»
-- [ ] Actions aktiv; Copilot-Agent für das Repo freigeschaltet
+- [ ] Settings → General → Transfer ownership auf ihr Konto; danach prüfen, wer noch Zugriff hat (Settings → Collaborators)
+- [ ] Settings → Pages: Quelle «GitHub Actions»; Actions aktiv
 - [ ] Pull Requests nur von Mitwirkenden (Settings → General → Pull Requests; per API `pull_request_creation_policy: collaborators_only`)
-- [ ] Neue Prototyp-Adresse `https://<konto>.github.io/la-nouvelle/`: `siteUrl` in `eleventy.config.js` und die Adresse oben in diesem README anpassen (gut als erster Auftrag an den Agenten)
+- [ ] `siteUrl` in `eleventy.config.js` und die Prototyp-Adresse oben in diesem README auf `https://<konto>.github.io` anpassen
+
+Rechner einrichten (Windows, in PowerShell; danach PowerShell neu öffnen):
+
+```powershell
+winget install --id Git.Git
+```
+
+```powershell
+winget install --id OpenJS.NodeJS.LTS
+```
+
+```powershell
+winget install --id GitHub.cli
+```
+
+- [ ] `node --version` zeigt mindestens die Version aus `.nvmrc`
+- [ ] Meldet `npm`, dass Skripte deaktiviert sind: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+- [ ] Mit **ihrem** GitHub-Konto anmelden: `gh auth login` (GitHub.com, HTTPS, Git-Anmeldung mit Ja bestätigen, im Browser)
+- [ ] Name und E-Mail für Git setzen, als E-Mail die noreply-Adresse aus GitHub → Settings → Emails (das Repo ist öffentlich):
+
+```powershell
+git config --global user.name "<Name>"
+```
+
+```powershell
+git config --global user.email "<noreply-Adresse>"
+```
+
+Projekt holen, in einen Ordner ausserhalb von OneDrive:
+
+```powershell
+gh repo clone <konto>/la-nouvelle "$HOME\la-nouvelle"
+```
+
+```powershell
+cd "$HOME\la-nouvelle"
+```
+
+```powershell
+npm ci
+```
+
+```powershell
+npx playwright install chromium
+```
+
+```powershell
+npm run pruefen
+```
+
+Codex einrichten:
+
+- [ ] [Codex für Windows](https://developers.openai.com/codex/app/windows) installieren und mit dem ChatGPT-Konto anmelden
+- [ ] Ordner `la-nouvelle` als Projekt öffnen, Modus «Local»
+- [ ] Standard-Berechtigungen belassen, **nicht** «Full access»: So fragt Codex vor Internetzugriffen, also auch vor dem Veröffentlichen
 
 Gemeinsamer Probelauf (siehe [MERKBLATT.md](MERKBLATT.md)):
 
-- [ ] Kleine Änderung über «Agents» beauftragen, Ablauf mit Rückfrage und OK beobachten
-- [ ] Unter «Actions» freigeben («Approve») und Ergebnis auf der Website ansehen
-- [ ] «Mach die letzte Änderung rückgängig» einmal üben
-- [ ] Einmal einen Fehler provozieren (z. B. Bild ohne Beschreibung) und zeigen, dass die alte Website online bleibt
-- [ ] Foto hochladen üben (noch nicht getestet: Upload über die GitHub-Oberfläche, danach Auftrag an den Agenten)
-- [ ] Lesezeichen setzen: Agents, Actions, Website
+- [ ] Preis ändern: Codex zeigt Vorher/Nachher und fragt **vor** dem Hochladen
+- [ ] Farbe ändern: Codex zeigt Bilder für Handy und Desktop
+- [ ] Foto in `bilder/` legen und einbauen lassen
+- [ ] «Mach die letzte Änderung rückgängig» üben
+- [ ] Verknüpfung zum Ordner `bilder` auf den Desktop legen, Merkblatt ausdrucken
 
 ## Offene Punkte
 

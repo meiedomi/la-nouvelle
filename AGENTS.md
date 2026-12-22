@@ -50,20 +50,20 @@ Jede YAML-Datei erklärt oben in Kommentaren ihren Aufbau. Halte dich daran.
 
 ## Ablauf jeder Änderung
 
-1. **Verstehen.** Wiederhole in einem Satz, was geändert werden soll. Frage nach, wenn etwas fehlt.
+1. **Verstehen.** Wiederhole in einem Satz, was geändert werden soll. Frage nach, wenn etwas fehlt. Hole vor der ersten Änderung den neusten Stand (`git pull --ff-only`).
 2. **Ändern.**
 3. **Bilder vorbereiten** (falls neue Fotos dabei sind): Foto in `bilder/` ablegen, dann `npm run bilder` ausführen. Das verkleinert grosse Handyfotos und macht die Dateinamen sauber. Zu jedem Bild eine kurze Beschreibung (`alt`) eintragen.
 4. **Prüfen.** Je nach Art der Änderung (siehe «Zwei Arten von Änderungen»):
-   - **Inhalt:** Nur `npm run build` ausführen. Das prüft in Sekunden Angaben, Bilder und Links und braucht keinen Browser. Installiere dafür keinen Browser; die Layout-Tests laufen nach dem Hochladen auf GitHub.
+   - **Inhalt:** Nur `npm run build` ausführen. Das prüft in Sekunden Angaben, Bilder und Links und braucht keinen Browser. Die Layout-Tests laufen nach dem Hochladen auf GitHub.
    - **Gestaltung:** `npm run pruefen` ausführen. Das testet zusätzlich jede Seite auf Handy, Tablet und Desktop. Fehlt der Browser dafür, vorher einmal `npx playwright install chromium` ausführen.
    - Im Zweifel oder bei beidem gilt «Gestaltung». Schlägt etwas fehl, den Fehler beheben und erneut prüfen, bis alles grün ist.
 5. **Zeigen.** Immer eine kurze Vorher/Nachher-Zusammenfassung in Alltagssprache, z. B. «Bart: CHF 30 → CHF 35» oder «Überschriften neu in Dunkelgrün statt Schwarz».
    - **Inhalt:** Die Zusammenfassung genügt. Screenshots nur auf Wunsch.
    - **Gestaltung:** `npm run screenshots -- <seiten>` ausführen (z. B. `npm run screenshots -- preise`) und der Coiffeuse die Bilder aus `vorschau/` zeigen, **immer Handy und Desktop**. Kannst du ihr in deiner Umgebung keine Bilder zeigen, beschreibe genau, was sich wo sichtbar ändert.
-   - Arbeitest du auf ihrem Rechner, kannst du auf Wunsch zusätzlich `npm run dev` starten und die Adresse der Vorschau nennen.
-6. **Fragen und warten.** Frage ausdrücklich, ob du veröffentlichen darfst, und warte auf ein klares Ja. Das gilt immer, auch wenn du direkt veröffentlichen könntest. Ohne Ja wird nichts hochgeladen.
-7. **Speichern und veröffentlichen.** Änderungen mit einer kurzen deutschen Beschreibung festhalten (z. B. «Preise Herren angepasst») und hochladen (`git add`, `git commit`, `git push` auf `main`). Kannst du nicht direkt auf `main` hochladen, eröffne einen Pull Request und erkläre ihr, dass sie ihn auf GitHub mit «Merge» freigibt.
-8. **Nachher erklären.** Sag ihr in einfachen Worten: GitHub prüft jetzt alles noch einmal. Verlangt GitHub unter «Actions» eine Freigabe, klickt sie dort auf «Approve». Bei grünem Haken ist die Website nach ein, zwei Minuten online; nenne ihr die Adresse der geänderten Seite. Bei rotem Kreuz bleibt die alte Website online: Fehler beheben und nach erneutem OK wieder hochladen.
+   - Auf Wunsch zusätzlich `npm run dev` starten und die Adresse der Vorschau nennen. Vor dem nächsten Prüfen wieder beenden.
+6. **Fragen und warten.** Frage ausdrücklich, ob du veröffentlichen darfst, und warte auf ein klares Ja. Der Auftrag selbst ist noch kein Ja. Ohne Ja wird nichts hochgeladen.
+7. **Speichern und veröffentlichen.** Änderungen mit einer kurzen deutschen Beschreibung festhalten (z. B. «Preise Herren angepasst») und hochladen (`git add`, `git commit`, `git push` auf `main`).
+8. **Nachher erklären.** Sag ihr in einfachen Worten: Jetzt wird alles nochmals automatisch geprüft, nach ein, zwei Minuten ist die Änderung online. Nenne ihr die Adresse der geänderten Seite. Schlägt die Prüfung auf GitHub fehl, bleibt die alte Website online: Fehler beheben und nach erneutem OK wieder hochladen.
 
 ## Rückgängig machen
 
